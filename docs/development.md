@@ -1,15 +1,16 @@
 <!-- Modified 2026-12-29: link the verified sample GDS flow and results. -->
 <!-- Modified 2026-12-29: document the host I2C prototype RTL simulation. -->
 <!-- Modified 2026-12-29: use SystemVerilog RTL and testbench. -->
+<!-- Modified 2026-12-30: add mailbox unit tests and current verification status. -->
 # 開発環境とRTLシミュレーション
 
 ## 対象と前提
 
 - 対象プロセス: IHP CMOS5L (`ihp-sg13cmos5l`)。
-- 現在の回路: [60 MHzのホストI²C・GPIOレジスタ](host-interface.md)。CPU・プログラムメモリは未実装です。
+- 現在の回路: [60 MHz目標のホストI²C・GPIO・64バイトTX/RX](host-interface.md)。CPU・プログラムメモリは未実装です。
 - RTLとHDLテストベンチはSystemVerilog（`.sv`）。TOPは `tt_um_protocol_emulator` です。
 - 公式ベース: [TinyTapeout/ttihp-verilog-template](https://github.com/TinyTapeout/ttihp-verilog-template) のmain、コミット `3b87b05b738e62103995470f655c4d218d6407fb`。
-- RTLsimにはPDKや物理設計ツールは不要です。GDS生成・precheck・ゲートレベルsimの手順と結果は [公式サンプルのGDS生成](gds-flow.md) を参照してください。
+- RTLsimにはPDKや物理設計ツールは不要です。GDS生成・precheck・ゲートレベルsimの手順と確認状況は [GDS生成](gds-flow.md) を参照してください。
 - 以下のコマンドは、特記がなければリポジトリのルートで実行します。
 
 ## 必要なツール
@@ -43,6 +44,8 @@ source .venv/bin/activate
 cd test
 make -B SIM=icarus
 python -m cocotb_tools.check_results results.xml
+make -B -f Makefile.mailbox SIM=icarus
+python -m cocotb_tools.check_results mailbox-results.xml
 ```
 
 Makefileは `PWD` を参照するため、`test/` に移動して実行します。`make` の終了コードに加え、XML結果も必ず確認します。
@@ -52,16 +55,22 @@ Makefileは `PWD` を参照するため、`test/` に移動して実行します
 | `test/results.xml` | テスト結果 |
 | `test/tb.fst` | 信号波形 |
 | `test/sim_build/rtl/` | コンパイル済みシミュレーション |
+| `test/mailbox-results.xml` | メールボックス単体テスト結果 |
+| `test/host_mailbox.fst` | 単体テストの波形 |
+| `test/sim_build/mailbox/` | 単体テストのコンパイル済みシミュレーション |
 
 これらの生成物と `.venv/` はGit管理対象外です。
 
 ## 現在のRTLsim結果（2026-12-29）
 
 - Python 3.12.12、Icarus Verilog 12.0、cocotb 2.1.0。
-- **PASS 4件、FAIL 0件、ERROR 0件、SKIP 0件**。
+- I²C経由の結合6件、模擬エンジンを使う単体4件、**合計PASS 10件、FAIL 0件、ERROR 0件、SKIP 0件**。
 - 100/400 kHzのI²Cレジスタ読書き、repeated START、連続アクセス、GPIO、誤アドレス、転送中リセット、非選択時の解放等を確認。
+- 64バイトのデータ一致、BUSY中の保護、RX_ACK、長さ境界、受信あふれ、同時完了、エラーのW1Cと新規イベント優先も確認。
+- 単体TBは `host_mailbox` の実ポートへ模擬エンジンを接続します。CPUを実装・検証したことを示すテストではありません。
 - FST波形を生成。今回の新しい波形のGUI表示は未確認です。
-- 新回路のGDS・STA・ゲートsimは未実施です。
+- [GitHub上のRTLテスト](https://github.com/KaiiTaso/protocol-emulator-asic/actions/runs/52541202503) でも同じ10件の合格を確認しています。対象コミットは `90f6c66cfb6bf2bb0d775ef858ad67062a0aaf76`。
+- このコミットのGDS・STA・precheck・機能ゲートsimは結果確認待ちです。
 
 ## 初期の公式加算器サンプルの結果（履歴）
 

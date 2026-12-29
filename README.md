@@ -1,42 +1,44 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+<!-- Modified 2026-12-30: replace template instructions with project documentation; original template attribution is retained below. -->
+# Protocol Emulator ASIC
 
-# Tiny Tapeout Verilog Project Template
+Tiny TapeoutのIHP CMOS5L向けプロトコルエミュレータASICを開発するプロジェクトです。
 
-- [Read the documentation for project](docs/info.md)
+現在は60 MHzを目標とするホストI²C、GPIO、送受信各64バイトのメールボックスを実装しています。CPU・命令メモリ・外部プロトコル実行機能はまだありません。通常のTX_COMMITは将来のエンジン待ちとなり、診断用LOOPBACKでは内部コピーと受信結果の読出しを確認できます。
 
-## What is Tiny Tapeout?
+## ドキュメント
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+- [資料一覧](docs/README.md)
+- [回路の概要・使い方](docs/info.md)
+- [ホストI²C・レジスタ・メールボックス仕様](docs/host-interface.md)
+- [ブロック図・配線とdraw.io編集用ファイル](docs/block-diagram.md)
+- [環境準備・RTLシミュレーション](docs/development.md)
+- [GDS生成・面積・検証結果](docs/gds-flow.md)
 
-To learn more and get started, visit https://tinytapeout.com.
+## RTLとテスト
 
-## Set up your Verilog project
+SystemVerilogを使用し、TOP `tt_um_protocol_emulator` の直下にI²C、GPIOレジスタ、メールボックスを置く2階層構成です。ソース一覧は `info.yaml` の `project.source_files` と `test/Makefile` の `PROJECT_SOURCES` に記載しています。
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+仮想環境を作成し、依存を導入してから実行します。
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r test/requirements.txt
+cd test
+make -B SIM=icarus
+python -m cocotb_tools.check_results results.xml
+make -B -f Makefile.mailbox SIM=icarus
+python -m cocotb_tools.check_results mailbox-results.xml
+```
 
-## Enable GitHub actions to build the results page
+RTLsimはI²C結合6件・メールボックス単体4件の合計10件を検証しています。GDSと物理検証の対象コミット・使用PDK・実測結果は上記のGDS文書を参照してください。
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+## 開発と公開範囲
 
-## Resources
+開発は `dev`、確認済みの変更はレビュー後にリポジトリ所有者が `main` へ取り込みます。`docs/` は公開仕様と検証結果、`my_docs/` はGit対象外の個人用メモ・詳細ログです。
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+## ライセンスと元プロジェクト
 
-## What next?
+[TinyTapeout/ttihp-verilog-template](https://github.com/TinyTapeout/ttihp-verilog-template) をベースに開発しています。ライセンスは [Apache License 2.0](LICENSE) です。公式テンプレート由来の著作権・SPDX等の帰属表示を保持し、変更したファイルには変更の注記を付けています。
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+Tiny Tapeoutについては [公式サイト](https://tinytapeout.com/) を参照してください。

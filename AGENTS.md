@@ -5,7 +5,7 @@
 - Tiny Tapeoutを使ったプロトコルエミュレータASICを開発する。
 - 対象プロセスは **IHP CMOS5L (`ihp-sg13cmos5l`)**。公式テンプレートの `.github/workflows/gds.yaml` のPDK指定と整合させる。
 - ベースは `https://github.com/TinyTapeout/ttihp-verilog-template` の `main`。公式リモート名は `upstream` とし、開発用の `origin` と混同しない。
-- 初期作業はローカル環境準備と公式サンプルのRTLシミュレーションまで。追加依頼によりGitへの記録・GitHubへの公開を行い、現在は公式サンプルのGDS生成、precheck、ゲートレベルシミュレーションまで確認する。
+- 初期環境準備と公式加算器サンプルのRTLsim・GDSフロー確認は完了。現在はホストI²C・GPIO・64バイトTX/RXを実装し、RTL検証とGDS評価を行う。
 - 2026-12-29の追加依頼で、公式サンプルから60 MHzのホストI²C・GPIOレジスタへ移行する。CPU・プログラムメモリは未実装。TOPと直下のサブモジュールの2階層とする。
 - RTLとHDLテストベンチは **SystemVerilog（`.sv`）** で記述し、ファイル名をモジュール名と一致させる。設計TOP名は **`tt_um_protocol_emulator`**。追加ラッパーは設けず2階層を維持する。
 - 自分のGitHubリポジトリのリモート名は `origin`。公式の `upstream` は維持する。
@@ -42,7 +42,8 @@
 ## 現在のRTLと検証手順
 
 - 初期の公式加算器はフロー確認済みの履歴として保持する。現在のRTLを加算器へ戻さない。Python依存と公式ワークフローは引き続き使用する。
-- 現在のTOPは `tt_um_protocol_emulator`（`src/tt_um_protocol_emulator.sv`）、直下に `i2c_register_target` と `host_registers` を配置する。仕様は `docs/host-interface.md`。
+- 現在のTOPは `tt_um_protocol_emulator`（`src/tt_um_protocol_emulator.sv`）、直下に `i2c_register_target`・`host_registers`・`host_mailbox` を配置する。仕様は `docs/host-interface.md`。
+- TX/RX各64バイトのメールボックス、BUSY/DONE/ERROR、W1Cの原因別エラーを実装済み。診断LOOPBACKは内部コピーであり、CPUや外部プロトコル実行機能の代用とは扱わない。
 - システムクロックは60 MHzを目標とする。`info.yaml` の `clock_hz` と `src/config.json` の `CLOCK_PERIOD`、テストベンチを整合させる。RTLsim合格を物理タイミング保証と扱わない。
 - `ui[0]` をホストSCL（`host_i2c_scl`）、`uio[0]` をホストSDA（`host_i2c_sda`）に使用する。TOPの標準ポート名は維持し、内部信号とサブモジュールの端子名にはホストI²Cと分かる名前を使う。SDAのLow駆動要求は `host_i2c_sda_drive_low`。残りは入力7本・出力8本・双方向7本。
 - 新規RTLファイルを追加・改名したら `info.yaml` の `source_files` と `test/Makefile` の `PROJECT_SOURCES`、TOPの参照を整合させる。
@@ -54,10 +55,12 @@ source .venv/bin/activate
 cd test
 make -B SIM=icarus
 python -m cocotb_tools.check_results results.xml
+make -B -f Makefile.mailbox SIM=icarus
+python -m cocotb_tools.check_results mailbox-results.xml
 ```
 
 - `make` の終了コードだけでは合格としない。`check_results` の終了コードとXMLのtests/failures/errorsを確認する。
-- 出力は `test/results.xml`、`test/tb.fst`、`test/sim_build/rtl/`。GUIが利用可能な端末では `gtkwave test/tb.fst test/tb.gtkw` で波形を確認できる。
+- 結合テストの出力は `test/results.xml`・`test/tb.fst`・`test/sim_build/rtl/`、単体テストは `test/mailbox-results.xml`・`test/host_mailbox.fst`・`test/sim_build/mailbox/`。GUIが利用可能な端末では `gtkwave test/tb.fst test/tb.gtkw` で波形を確認できる。
 - 実行コマンド、実測したツールバージョン、結果、エラーと対処、残作業を `my_docs/dev-log.md` に追記する。未実行の項目を成功と記録しない。
 
 ## ホストI²C初期実装の完了条件
@@ -71,7 +74,7 @@ python -m cocotb_tools.check_results results.xml
 
 ## GDSフロー確認の手順と完了条件
 
-- 公式加算器サンプルの1x1タイルでの物理フローは確認済み。現在のホスト初期実装はコンペ用8x4設定へ移行しているが、GDS/STA/ゲートsimは未実施。
+- 公式加算器サンプルの1x1タイルでの物理フローは確認済み。現在の64バイトメールボックス構成は8x4でGDS評価を依頼済みだが、物理結果は未判定。対象コミットと実行結果を対応付け、確認前に面積やタイミングを合格と記載しない。
 - 検証対象のRTL・テスト・コミットを明示し、`info.yaml` の公開用メタデータ・ピン説明を正しく設定する。
 - 公式 `gds` ワークフローでGDS生成、precheck、ゲートsim、viewerを確認する。生成用PDK・ツールはGitHubのCI内で導入する。
 - RTLの `test` と文書の `docs` ワークフローも確認する。
