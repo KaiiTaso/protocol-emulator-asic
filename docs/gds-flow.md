@@ -19,15 +19,17 @@
 
 ## 実行方法
 
-GitHubのActionsタブで `gds` を選び、`Run workflow` から対象ブランチを実行します。GitHub CLIでは次のように実行できます。`OWNER/REPOSITORY` は自分のリポジトリ名に置き換えます。
+GitHubのActionsタブで `gds` を選び、`Run workflow` から対象ブランチを実行します。通常の開発には `dev` を使います。GitHub CLIでは次のように実行できます。`OWNER/REPOSITORY` は自分のリポジトリ名に置き換えます。
 
 ```bash
-gh workflow run gds.yaml --repo OWNER/REPOSITORY --ref main
-gh workflow run test.yaml --repo OWNER/REPOSITORY --ref main
-gh workflow run docs.yaml --repo OWNER/REPOSITORY --ref main
+gh workflow run gds.yaml --repo OWNER/REPOSITORY --ref dev
+gh workflow run test.yaml --repo OWNER/REPOSITORY --ref dev
+gh workflow run docs.yaml --repo OWNER/REPOSITORY --ref dev
 ```
 
 公式リモート `upstream` があるため、CLIでは `--repo` を明示して自分のリポジトリを対象にします。
+
+確認済みの変更を `main` へ取り込むときはユーザーに確認し、確定版を検証する場合は `--ref main` を指定します。
 
 ## ジョブの役割
 
