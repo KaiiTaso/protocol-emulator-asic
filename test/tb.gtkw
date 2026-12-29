@@ -2,10 +2,9 @@
 [*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
 [*] Mon Nov 20 16:00:28 2023
 [*]
-[dumpfile] "/home/uri/p/tt-new-template-proto/test/tb.fst"
-[dumpfile_mtime] "Mon Nov 20 15:58:34 2023"
-[dumpfile_size] 1110
-[savefile] "/home/uri/p/tt-new-template-proto/test/tb.gtkw"
+[*] Modified 2026-12-29: use relative paths and include host I2C signals.
+[dumpfile] "tb.fst"
+[savefile] "tb.gtkw"
 [timestart] 0
 [size] 1376 600
 [pos] -1 -1
@@ -21,6 +20,12 @@ tb.user_project.ena
 tb.user_project.clk
 @28
 tb.user_project.rst_n
+tb.host_sda_low
+tb.user_project.host_i2c_scl
+tb.user_project.host_i2c_sda
+tb.user_project.host_i2c_sda_drive_low
+@22
+tb.uio_bus[7:0]
 @200
 -Inputs
 @22

@@ -1,12 +1,15 @@
 # 公式サンプルのGDS生成
 
+<!-- Modified 2026-12-29: distinguish the historical adder run from the host prototype. -->
+この文書の実測結果は旧加算器サンプルのものです。現在のRTLは [ホストI²C初期実装](host-interface.md) に移行しており、そのGDS・タイミング検証はまだ行っていません。
+
 ## 確認対象
 
 この工程では、公式テンプレートの8ビット加算器 `tt_um_example` を使い、IHP CMOS5L向けの物理設計フローを確認します。回路機能と公式テストは維持し、サンプル用に1x1タイルを使用します。プロトコルエミュレータ本体とコンペ用8x4タイルは今後の設計工程です。
 
 - PDK: `ihp-sg13cmos5l`
 - 公式アクション: `TinyTapeout/tt-gds-action@ttihp27a`
-- RTL: `src/project.v`
+- 当時のRTL: `src/project.v`（下記の生成対象コミット時点。現在は `src/tt_um_protocol_emulator.sv` に移行）
 - メタデータ: `info.yaml`
 - フロー設定: `src/config.json`
 

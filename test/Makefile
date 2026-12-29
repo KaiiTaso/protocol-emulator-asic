@@ -1,12 +1,15 @@
 # Makefile
+# Modified 2026-12-29: compile the two-level I2C host register design.
+# Modified 2026-12-29: compile SystemVerilog sources and tb.sv.
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
 
 # defaults
 SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
+# cocotb uses "verilog" for both Verilog and SystemVerilog (Icarus: -g2012).
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
+PROJECT_SOURCES = tt_um_protocol_emulator.sv i2c_register_target.sv host_registers.sv
 
 ifneq ($(GATES),yes)
 
@@ -39,7 +42,7 @@ endif
 COMPILE_ARGS 		+= -I$(SRC_DIR)
 
 # Include the testbench sources:
-VERILOG_SOURCES += $(PWD)/tb.v
+VERILOG_SOURCES += $(PWD)/tb.sv
 TOPLEVEL = tb
 
 # List test modules to run, separated by commas and without the .py suffix:

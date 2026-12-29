@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="overview" name="01 全体ブロック接続">
+    <mxGraphModel dx="1720" dy="1220" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1220" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="top" value="TOP: tt_um_protocol_emulator" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fcfdff;strokeColor=#a4b3c6;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=21;spacing=10;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="130" width="1130" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="control_to_reset" value="clk / rst_n / ena" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#548c4f;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.48;exitPerimeter=0;entryX=0.0;entryY=0.21739130434782608;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="control_pins" target="reset">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-20.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reset_to_i2c" value="clk / core_rst_n" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#548c4f;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.16883116883116883;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="reset" target="i2c">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-10.0" y="-0.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reset_to_regs" value="clk / core_rst_n" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#548c4f;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.8051948051948052;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="reset" target="registers">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-0.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="host_scl" value="SCL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.22580645161290322;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="host" target="scl_pin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="420" />
+              <mxPoint x="285" y="425" />
+            </Array>
+            <mxPoint x="-5.0" y="-23.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="host_sda" value="SDA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.7419354838709677;exitPerimeter=0;entryX=0.0;entryY=0.4117647058823529;entryPerimeter=0;startArrow=block;startFill=1;" edge="1" parent="1" source="host" target="sda_pin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-3.0" y="-22.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="scl_to_target" value="(1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.12962962962962962;entryPerimeter=0;" edge="1" parent="1" source="scl_pin" target="i2c">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-16.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sda_to_target" value="(1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.23529411764705882;exitPerimeter=0;entryX=0.0;entryY=0.37037037037037035;entryPerimeter=0;" edge="1" parent="1" source="sda_pin" target="i2c">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="550" />
+              <mxPoint x="535" y="490" />
+            </Array>
+            <mxPoint x="0.0" y="-2.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sda_low" value="host_i2c_sda_&#10;drive_low (1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.2;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" edge="1" parent="1" source="i2c" target="sda_pin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="745" />
+              <mxPoint x="415" y="745" />
+            </Array>
+            <mxPoint x="-22.5" y="-20.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reg_addr" value="reg_addr[7:0] (8)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#3972ae;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.18518518518518517;exitPerimeter=0;entryX=0.0;entryY=0.15625;entryPerimeter=0;" edge="1" parent="1" source="i2c" target="registers">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-16.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reg_wdata" value="reg_wdata[7:0] (8)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#3972ae;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.35185185185185186;exitPerimeter=0;entryX=0.0;entryY=0.296875;entryPerimeter=0;" edge="1" parent="1" source="i2c" target="registers">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-16.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reg_write" value="reg_write (1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#3972ae;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5185185185185185;exitPerimeter=0;entryX=0.0;entryY=0.4375;entryPerimeter=0;" edge="1" parent="1" source="i2c" target="registers">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-16.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reg_rdata" value="reg_rdata[7:0] (8)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#3972ae;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.6875;exitPerimeter=0;entryX=1.0;entryY=0.8148148148148148;entryPerimeter=0;" edge="1" parent="1" source="registers" target="i2c">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-16.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="input_pins" value="gpio_in (7)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.140625;entryPerimeter=0;" edge="1" parent="1" source="gpio_in" target="registers">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-19.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bidir_input" value="bidir_in (7)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.22580645161290322;exitPerimeter=0;entryX=1.0;entryY=0.640625;entryPerimeter=0;" edge="1" parent="1" source="gpio_bidir" target="registers">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-18.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="regs_to_output" value="gpio_out (8) / bidir_out (7)&#10;bidir_oe (7)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#3972ae;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1" source="registers" target="output_glue">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-2.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="guard_enable" value="outputs_enabled (1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#548c4f;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.5454545454545454;exitY=1.0;exitPerimeter=0;entryX=0.08333333333333333;entryY=0.0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="reset" target="output_glue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="765" />
+              <mxPoint x="1075" y="765" />
+            </Array>
+            <mxPoint x="-40.0" y="137.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="output_to_pins" value="(8)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5517241379310345;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="output_glue" target="gpio_out">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-18.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bidir_outputs" value="出力 / OE&#10;(7 + 7)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.20689655172413793;exitPerimeter=0;entryX=0.0;entryY=0.7419354838709677;entryPerimeter=0;" edge="1" parent="1" source="output_glue" target="gpio_bidir">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1440" y="835" />
+              <mxPoint x="1440" y="675" />
+            </Array>
+            <mxPoint x="-7.0" y="-19.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="プロトコルエミュレータ — 現在のブロック接続" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=26;spacing=10;strokeColor=none;fillColor=none;align=left;spacing=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1660" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="SystemVerilog / 60 MHz目標 / ホストI²C 0x42 / CPU・プログラムメモリは未実装" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=15;spacing=10;strokeColor=none;fillColor=none;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="77" width="1660" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="control_pins" value="外部クロック・制御&#10;clk: 60 MHz&#10;rst_n / ena" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="165" width="220" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="host" value="外部ホスト&#10;I²C controller&#10;&#10;SCL出力&#10;SDA: Low駆動 / 解放&#10;&#10;SCL/SDAにpull-up" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="350" width="220" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="reset" value="TOP内のリセット・出力許可&#10;reset_request_n = rst_n &amp; ena&#10;core_rst_n = reset_sync[1]  （非同期assert / 2段同期release）&#10;outputs_enabled = reset_request_n &amp; core_rst_n" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf7ec;strokeColor=#548c4f;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=15;spacing=10;" vertex="1" parent="top">
+          <mxGeometry x="290" y="70" width="770" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="scl_pin" value="ui_in[0]&#10;host_i2c_scl" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="top">
+          <mxGeometry x="30" y="260" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sda_pin" value="TOP内のSDA接続&#10;uio[0]&#10;host_i2c_sda&#10;Low駆動 / 解放のみ" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f7;strokeColor=#758397;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="top">
+          <mxGeometry x="30" y="380" width="190" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="i2c" value="u_host&#10;i2c_register_target&#10;&#10;SCL/SDAを2段同期&#10;I²C FSM / 7-bit 0x42&#10;SCLは内部クロックにしない" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ff;strokeColor=#3972ae;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="top">
+          <mxGeometry x="270" y="260" width="300" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="registers" value="u_registers&#10;host_registers&#10;&#10;0x00–0x09&#10;ID / VERSION / CONTROL&#10;STATUS / GPIO / SCRATCH&#10;&#10;GPIO入力を2段同期&#10;GPIO_ENABLEで出力許可" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ff;strokeColor=#3972ae;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="top">
+          <mxGeometry x="760" y="260" width="300" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="output_glue" value="TOP内の出力接続&#10;uo_out / uio_out / uio_oe&#10;outputs_enabledで出力を抑止&#10;詳細は2ページ目" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f7;strokeColor=#758397;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="top">
+          <mxGeometry x="760" y="675" width="300" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="gpio_in" value="汎用入力 7本&#10;ui_in[7:1]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="390" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="gpio_bidir" value="汎用双方向 7本&#10;uio_in[7:1]&#10;uio_out[7:1]&#10;uio_oe[7:1]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="560" width="220" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="gpio_out" value="汎用出力 8本&#10;uo_out[7:0]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="835" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="青: RTLサブモジュール / 灰・緑: TOP内の論理（追加モジュールではない）" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=13;spacing=10;strokeColor=none;fillColor=none;align=left;spacing=0;" vertex="1" parent="top">
+          <mxGeometry x="30" y="830" width="1070" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="構成: TOPと直下のサブモジュールの2階層。各線の括弧内はビット幅。&#10;ホストI²Cは入力1本と双方向1本を使用し、残りは入力7本・出力8本・双方向7本。&#10;GPIO_ENABLE=0ではuo_out=0、uio[7:1]は解放。rst_n=0 / ena=0ではSDAを含む全uioを解放。&#10;この図は現RTLの接続を示す。CPU・命令メモリ・プロトコル実行エンジンは含まない。" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff8e8;strokeColor=#c39942;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1040" width="1660" height="130" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="io-detail" name="02 I/O・リセット詳細">
+    <mxGraphModel dx="1720" dy="1220" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1220" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sda_section" value="SDA: 入力経路とLow駆動経路を分ける" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fcfdff;strokeColor=#a4b3c6;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=19;spacing=10;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="130" width="1660" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="gpio_section" value="GPIO: レジスタ側の許可とTOP側のリセット保護" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fcfdff;strokeColor=#a4b3c6;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=19;spacing=10;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="520" width="1660" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="reset_section" value="リセットと共通制御（TOP内）" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fcfdff;strokeColor=#a4b3c6;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=19;spacing=10;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="935" width="1660" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pad_to_input" value="(1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.19230769230769232;exitPerimeter=0;entryX=0.0;entryY=0.5058823529411764;entryPerimeter=0;" edge="1" parent="1" source="sda_pad" target="sda_input">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375" y="250" />
+              <mxPoint x="375" y="218" />
+            </Array>
+            <mxPoint x="0.0" y="-39.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="input_to_target" value="host_i2c_sda (1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5058823529411764;exitPerimeter=0;entryX=0.0;entryY=0.17551020408163265;entryPerimeter=0;" edge="1" parent="1" source="sda_input" target="target">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-20.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="low_from_target" value="host_i2c_sda_&#10;drive_low (1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.7836734693877551;exitPerimeter=0;entryX=1.0;entryY=0.49523809523809526;entryPerimeter=0;" edge="1" parent="1" source="target" target="sda_driver">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-30.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="driver_to_pad" value="Low / Hi-Z" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.49523809523809526;exitPerimeter=0;entryX=1.0;entryY=0.7307692307692307;entryPerimeter=0;" edge="1" parent="1" source="sda_driver" target="sda_pad">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375" y="367" />
+              <mxPoint x="375" y="320" />
+            </Array>
+            <mxPoint x="0.0" y="45.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="enable_to_driver" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#548c4f;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="enable" target="sda_driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_outputs" value="gpio_out[7:0]&#10;bidir_out[6:0]&#10;bidir_oe[6:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#3972ae;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.36363636363636365;exitPerimeter=0;entryX=0.0;entryY=0.3333333333333333;entryPerimeter=0;" edge="1" parent="1" source="registers" target="output_glue">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-35.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dedicated_out" value="(8)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.2;exitPerimeter=0;entryX=0.0;entryY=0.5052631578947369;entryPerimeter=0;" edge="1" parent="1" source="output_glue" target="dedicated_output">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-18.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bidir_out" value="出力 / OE (7 + 7)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.7291666666666666;exitPerimeter=0;entryX=0.0;entryY=0.34615384615384615;entryPerimeter=0;" edge="1" parent="1" source="output_glue" target="bidir">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-20.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dedicated_in" value="(7)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" edge="1" parent="1" source="dedicated_input" target="registers">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="35.0" y="-0.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bidir_in" value="uio_in[7:1] → bidir_in (7)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#278b7b;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=1.0;entryY=0.8636363636363636;entryPerimeter=0;" edge="1" parent="1" source="bidir" target="registers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1520" y="885" />
+              <mxPoint x="470" y="885" />
+              <mxPoint x="470" y="770" />
+            </Array>
+            <mxPoint x="45.0" y="-18.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reset_external" value="clk / rst_n / ena" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#548c4f;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.4782608695652174;exitPerimeter=0;entryX=0.0;entryY=0.375;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="reset_input" target="reset_logic">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-25.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reset_distribution" value="clk / reset / enable" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#548c4f;strokeWidth=2;fontSize=13;fontFamily=Noto Sans CJK JP;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.375;exitPerimeter=0;entryX=0.0;entryY=0.375;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="reset_logic" target="reset_dest">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-25.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="プロトコルエミュレータ — I/Oとリセットの詳細配線" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=26;spacing=10;strokeColor=none;fillColor=none;align=left;spacing=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1660" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="灰色の箱はTOP内の配線・組合せ論理。図のための機能分割であり、追加RTLモジュールではない。" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=15;spacing=10;strokeColor=none;fillColor=none;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="77" width="1660" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sda_pad" value="外部SDA + pull-up&#10;uio[0]&#10;Highは外部pull-upで作る" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="225" width="240" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sda_input" value="入力経路&#10;host_i2c_sda = uio_in[0]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f7;strokeColor=#758397;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="175" width="400" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sda_driver" value="Low駆動 / 解放&#10;uio_out[0] = 0&#10;uio_oe[0] = outputs_enabled &amp;&#10;             host_i2c_sda_drive_low" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f7;strokeColor=#758397;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="315" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="target" value="u_host: i2c_register_target&#10;&#10;host_i2c_sda  [in]&#10;&#10;host_i2c_sda_drive_low  [out]&#10;1 = Low要求 / 0 = 解放要求" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ff;strokeColor=#3972ae;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="175" width="490" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="scl_note" value="SCL: ui_in[0] → host_i2c_scl&#10;入力のみ。clock stretchingなし。" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff8e8;strokeColor=#c39942;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="400" width="300" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="enable" value="outputs_enabled（下段のリセット論理から）" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf7ec;strokeColor=#548c4f;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=14;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="440" width="400" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="registers" value="u_registers: host_registers&#10;&#10;gpio_out: GPIO_ENABLE ? 設定値 : 0&#10;bidir_out: 出力設定値&#10;bidir_oe: GPIO_ENABLE ? 設定値 : 0&#10;&#10;gpio_in / bidir_inは2段同期" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ff;strokeColor=#3972ae;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="580" width="360" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="output_glue" value="TOP内の出力接続&#10;&#10;uo_out = outputs_enabled ? gpio_out : 0&#10;uio_out = {bidir_out, 1'b0}&#10;uio_oe = outputs_enabled ?&#10;  {bidir_oe, host_i2c_sda_drive_low} : 0&#10;&#10;SDA用bit 0をGPIOレジスタで上書きしない" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f3f5f7;strokeColor=#758397;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="680" y="580" width="540" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="dedicated_output" value="専用出力&#10;uo_out[7:0]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="580" width="260" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="bidir" value="双方向端子&#10;uio_out[7:1]&#10;uio_oe[7:1]&#10;uio_in[7:1]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="710" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dedicated_input" value="専用入力: ui_in[7:1] → gpio_in" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="835" width="360" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="reset_input" value="外部制御&#10;rst_n / ena&#10;clk: 60 MHz" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf8f5;strokeColor=#278b7b;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=17;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="995" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="reset_logic" value="reset_request_n = rst_n &amp; ena&#10;&#10;reset_sync: assert時00 / 解除後00 → 01 → 11&#10;core_rst_n = reset_sync[1]&#10;outputs_enabled = reset_request_n &amp; core_rst_n&#10;（同期化FFもclkで動作）" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf7ec;strokeColor=#548c4f;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=16;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="990" width="650" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="reset_dest" value="共通配線&#10;clk → 両サブモジュール&#10;core_rst_n → 各rst_n&#10;outputs_enabled →&#10;TOP出力の保護" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf7ec;strokeColor=#548c4f;strokeWidth=2;fontColor=#25354a;fontFamily=Noto Sans CJK JP;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="990" width="260" height="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

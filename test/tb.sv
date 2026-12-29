@@ -1,5 +1,8 @@
 `default_nettype none
-`timescale 1ns / 1ps
+`timescale 1ns / 1fs
+
+// Modified 2026-12-29: resolve open-drain SDA and model external GPIO drivers.
+// Modified 2026-12-29: use SystemVerilog and instantiate tt_um_protocol_emulator.
 
 /* This testbench just instantiates the module and makes some convenient wires
    that can be driven / tested by the cocotb test.py.
@@ -14,17 +17,32 @@ module tb ();
   end
 
   // Wire up the inputs and outputs:
-  reg clk;
-  reg rst_n;
-  reg ena;
-  reg [7:0] ui_in;
-  reg [7:0] uio_in;
+  logic clk;
+  logic rst_n;
+  logic ena;
+  logic [7:0] ui_in;
+  wire [7:0] uio_in;
   wire [7:0] uo_out;
   wire [7:0] uio_out;
   wire [7:0] uio_oe;
 
-  // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  logic host_sda_low;
+  logic [7:0] external_uio_value;
+  logic [7:0] external_uio_oe;
+  tri1 [7:0] uio_bus;
+  assign uio_bus[0] = host_sda_low ? 1'b0 : 1'bz;
+  assign uio_in = uio_bus;
+  genvar pin;
+  generate
+    for (pin = 0; pin < 8; pin = pin + 1) begin : pad_model
+      assign uio_bus[pin] = uio_oe[pin] ? uio_out[pin] : 1'bz;
+      if (pin > 0) begin : external_driver
+        assign uio_bus[pin] = external_uio_oe[pin] ? external_uio_value[pin] : 1'bz;
+      end
+    end
+  endgenerate
+
+  tt_um_protocol_emulator user_project (
       .ui_in  (ui_in),    // Dedicated inputs
       .uo_out (uo_out),   // Dedicated outputs
       .uio_in (uio_in),   // IOs: Input path
