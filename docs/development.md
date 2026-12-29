@@ -1,10 +1,11 @@
+<!-- Modified 2026-12-29: link the verified sample GDS flow and results. -->
 # 開発環境とRTLシミュレーション
 
 ## 対象と前提
 
 - 対象プロセス: IHP CMOS5L (`ihp-sg13cmos5l`)。
 - 公式ベース: [TinyTapeout/ttihp-verilog-template](https://github.com/TinyTapeout/ttihp-verilog-template) のmain、コミット `3b87b05b738e62103995470f655c4d218d6407fb`。
-- RTLsimにはPDKや物理設計ツールは不要です。GDS生成・precheck・ゲートレベルsimは別工程です。
+- RTLsimにはPDKや物理設計ツールは不要です。GDS生成・precheck・ゲートレベルsimの手順と結果は [公式サンプルのGDS生成](gds-flow.md) を参照してください。
 - 以下のコマンドは、特記がなければリポジトリのルートで実行します。
 
 ## 必要なツール
