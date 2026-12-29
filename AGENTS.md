@@ -5,9 +5,10 @@
 - Tiny Tapeoutを使ったプロトコルエミュレータASICを開発する。
 - 対象プロセスは **IHP CMOS5L (`ihp-sg13cmos5l`)**。公式テンプレートの `.github/workflows/gds.yaml` のPDK指定と整合させる。
 - ベースは `https://github.com/TinyTapeout/ttihp-verilog-template` の `main`。公式リモート名は `upstream` とし、開発用の `origin` と混同しない。
-- 初期作業はローカル環境準備と公式サンプルのRTLシミュレーションまで。追加依頼により、Gitへの記録と自分のGitHubリポジトリへの公開も行う。GDS生成、ゲートレベルシミュレーション、PDK導入は次の工程とする。
+- 初期作業はローカル環境準備と公式サンプルのRTLシミュレーションまで。追加依頼によりGitへの記録・GitHubへの公開を行い、現在は公式サンプルのGDS生成、precheck、ゲートレベルシミュレーションまで確認する。
 - 自分のGitHubリポジトリのリモート名は `origin`。公式の `upstream` は維持する。
-- 初回の環境記録を公開するときはコミットメッセージに `[skip ci]` を付け、対象外のGDS生成などをpushから自動実行しない。CIを実行するときはこの指定を付けず、実行範囲を確認する。
+- 文書・設定の保存だけのpushは必要に応じて `[skip ci]` を付ける。実行範囲を限定する場合は `workflow_dispatch` で必要なワークフローを明示して起動する。
+- GitHub CLIでは操作先を自分のリポジトリに明示する。公式 `upstream` のワークフローを誤って対象にしない。
 - 説明・作業記録は日本語で書く。既存ファイルとユーザーの変更を保護する。
 
 ## 文書の公開範囲（以後の作業にも適用）
@@ -54,3 +55,12 @@ python -m cocotb_tools.check_results results.xml
 4. 公式サンプルRTLとテストを維持したままRTLsimがPASSし、`check_results` が終了コード0、XMLの失敗・エラーが0となる。
 5. 非空の波形ファイルを生成し、GUIの表示確認を行ったかどうかを明記する。
 6. `git diff --check` と公式ベースとのRTL・テスト差分確認を行い、`my_docs/dev-log.md` に結果と次の作業を記録する。公開可能な概要のみを `docs/` に反映する。
+
+## GDSフロー確認の手順と完了条件
+
+- 現段階は公式加算器サンプルを1x1タイルで使い、IHP CMOS5L向けの物理設計フローを確認する。エミュレータ本体とコンペ用8x4タイルは今後の設計工程。
+- RTL機能と公式テストを維持し、`info.yaml` の公開用メタデータ・ピン説明を正しく設定する。
+- 公式 `gds` ワークフローでGDS生成、precheck、ゲートsim、viewerを確認する。生成用PDK・ツールはGitHubのCI内で導入する。
+- RTLの `test` と文書の `docs` ワークフローも確認する。
+- 非空のGDSと関連成果物を取得し、使用PDK、生成対象コミット、precheck・ゲートsimの結果を確認する。
+- 詳細ログとダウンロードした成果物は `my_docs/gds-bringup/` に保存し、公開可能な結果と再実行手順のみ `docs/` に記載する。
