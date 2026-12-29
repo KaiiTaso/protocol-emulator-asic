@@ -1,10 +1,15 @@
+<!-- Modified 2026-12-29: link the verified sample GDS flow and results. -->
+<!-- Modified 2026-12-29: document the host I2C prototype RTL simulation. -->
+<!-- Modified 2026-12-29: use SystemVerilog RTL and testbench. -->
 # 開発環境とRTLシミュレーション
 
 ## 対象と前提
 
 - 対象プロセス: IHP CMOS5L (`ihp-sg13cmos5l`)。
+- 現在の回路: [60 MHzのホストI²C・GPIOレジスタ](host-interface.md)。CPU・プログラムメモリは未実装です。
+- RTLとHDLテストベンチはSystemVerilog（`.sv`）。TOPは `tt_um_protocol_emulator` です。
 - 公式ベース: [TinyTapeout/ttihp-verilog-template](https://github.com/TinyTapeout/ttihp-verilog-template) のmain、コミット `3b87b05b738e62103995470f655c4d218d6407fb`。
-- RTLsimにはPDKや物理設計ツールは不要です。GDS生成・precheck・ゲートレベルsimは別工程です。
+- RTLsimにはPDKや物理設計ツールは不要です。GDS生成・precheck・ゲートレベルsimの手順と結果は [公式サンプルのGDS生成](gds-flow.md) を参照してください。
 - 以下のコマンドは、特記がなければリポジトリのルートで実行します。
 
 ## 必要なツール
@@ -50,7 +55,15 @@ Makefileは `PWD` を参照するため、`test/` に移動して実行します
 
 これらの生成物と `.venv/` はGit管理対象外です。
 
-## 確認済みの結果
+## 現在のRTLsim結果（2026-12-29）
+
+- Python 3.12.12、Icarus Verilog 12.0、cocotb 2.1.0。
+- **PASS 4件、FAIL 0件、ERROR 0件、SKIP 0件**。
+- 100/400 kHzのI²Cレジスタ読書き、repeated START、連続アクセス、GPIO、誤アドレス、転送中リセット、非選択時の解放等を確認。
+- FST波形を生成。今回の新しい波形のGUI表示は未確認です。
+- 新回路のGDS・STA・ゲートsimは未実施です。
+
+## 初期の公式加算器サンプルの結果（履歴）
 
 - Python 3.12.3、GNU make 4.3、Icarus Verilog 12.0、cocotb 2.1.0で公式サンプルを検証しました。
 - `test.test_project`: **PASS 1件、FAIL 0件、SKIP 0件**。
