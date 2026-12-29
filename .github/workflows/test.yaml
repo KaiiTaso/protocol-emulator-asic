@@ -30,11 +30,16 @@ jobs:
           make
           # make will return success even if the tests fail, so check results.xml for failed tests
           python -m cocotb_tools.check_results results.xml
+          # Modified 2026-12-29: also verify the engine-facing mailbox interface.
+          make -B -f Makefile.mailbox
+          python -m cocotb_tools.check_results mailbox-results.xml
 
       - name: Test Summary
         uses: test-summary/action@v2.6
         with:
-          paths: "test/results.xml"
+          paths: |
+            test/results.xml
+            test/mailbox-results.xml
         if: always()
 
       - name: upload waveform and test results
@@ -45,4 +50,6 @@ jobs:
           path: |
             test/tb.fst
             test/results.xml
+            test/mailbox-results.xml
+            test/host_mailbox.fst
             test/output/*

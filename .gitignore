@@ -10,6 +10,8 @@ src/config_merged.json
 test/sim_build
 test/__pycache__/
 test/results.xml
+# Modified 2026-12-29: ignore mailbox unit-test results.
+test/mailbox-results.xml
 test/gate_level_netlist.v
 
 # Modified 2026-12-29: ignore the local Python environment and personal documents.

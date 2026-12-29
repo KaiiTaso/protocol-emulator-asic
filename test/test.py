@@ -129,10 +129,10 @@ async def setup(dut, frequency_khz=100):
 @cocotb.test(timeout_time=50, timeout_unit="ms")
 async def test_reset_and_register_access(dut):
     host = await setup(dut)
-    assert await host.read(0x00, 10) == [0x50, 1, 0, 1, 0, 0, 0, 0, 0xFE, 0]
+    assert await host.read(0x00, 10) == [0x50, 2, 0, 0x21, 0, 0, 0, 0, 0xFE, 0]
     for address in (0x00, 0x01, 0x03, 0x05, 0x08, 0x80):
         await host.write(address, [0xFF])
-    assert await host.read(0x00, 4) == [0x50, 1, 0, 1]
+    assert await host.read(0x00, 4) == [0x50, 2, 0, 0x21]
     assert await host.read(0x80) == [0]
     await host.write(0x09, [0xA5])
     assert await host.read(0x09, repeated_start=False) == [0xA5]
@@ -153,7 +153,7 @@ async def test_fast_mode_gpio_and_bursts(dut):
     assert int(dut.uo_out.value) == 0, "GPIO must stay disabled after writes"
     assert int(dut.uio_oe.value) == 0
     await host.write(0x02, [0xFF])  # Only bit 0 is implemented.
-    assert await host.read(0x02, 2) == [1, 3]
+    assert await host.read(0x02, 2) == [1, 0x23]
     assert int(dut.uo_out.value) == 0x96
     assert int(dut.uio_oe.value) == 0x54
     assert int(dut.uio_out.value) == 0xA4
@@ -163,7 +163,7 @@ async def test_fast_mode_gpio_and_bursts(dut):
     assert int(dut.uo_out.value) == 0
     assert int(dut.uio_oe.value) == 0
     # Pointer increments across the 8-bit boundary, including a final NACK.
-    assert await host.read(0xFE, 4) == [0, 0, 0x50, 1]
+    assert await host.read(0xFE, 4) == [0, 0, 0x50, 2]
     await host.start()
     assert await host.write_byte((host.address << 1) | 1)
     assert await host.read_byte() == 0  # pointer is now 0x02
@@ -215,7 +215,7 @@ async def test_abort_reset_and_deselect(dut):
     await host.stop()
     dut.ena.value = 1
     await Timer(200, unit="ns")
-    assert await host.read(0x02, 3) == [0, 1, 0]
+    assert await host.read(0x02, 3) == [0, 0x21, 0]
 
 
 @cocotb.test(timeout_time=50, timeout_unit="ms")
@@ -240,3 +240,59 @@ async def test_seeded_gpio_patterns(dut):
         assert int(dut.uo_out.value) == output
         expected = (bidir & direction) | (external & ~direction & 0xFE)
         assert await host.read(0x05, 4) == [inputs, bidir, direction, expected]
+
+
+@cocotb.test(timeout_time=50, timeout_unit="ms")
+async def test_mailbox_i2c_64byte_loopback(dut):
+    host = await setup(dut, 400)
+    assert await host.read(0x0A, 6) == [0, 0, 0, 0, 64, 8]
+    assert await host.read(0x80, 64) == [0] * 64
+    payload = [(i * 37 + 0x5A) & 0xFF for i in range(64)]
+    await host.write(0x40, payload)
+    assert await host.read(0x40, 64) == payload
+    await host.write(0x0A, [64])
+    await host.write(0x0C, [0x10])  # Explicit diagnostic LOOPBACK, not a CPU run.
+    assert await host.read(0x03) == [0x69]  # DONE, RX_VALID, TX_READY, HOST_READY
+    assert await host.read(0x0B) == [64]
+    assert await host.read(0x80, 64) == payload
+    await host.write(0x80, [0xFF])  # RX is read-only to the host.
+    assert await host.read(0x80) == payload[:1]
+    await host.write(0x0C, [0x10])  # Cannot overwrite an unread RX packet.
+    assert await host.read(0x0D) == [0x04]
+    assert await host.read(0x80) == payload[:1]
+    await host.write(0x0D, [0x04])
+    await host.write(0x0C, [0x02])  # RX_ACK releases the whole packet.
+    assert await host.read(0x0B) == [0]
+    assert await host.read(0x80) == [0]
+    assert await host.read(0x03) == [0x29]  # DONE remains sticky.
+    await host.write(0x0C, [0x08])
+    assert await host.read(0x03) == [0x21]
+
+
+@cocotb.test(timeout_time=50, timeout_unit="ms")
+async def test_mailbox_i2c_busy_and_errors(dut):
+    host = await setup(dut, 400)
+    await host.write(0x0C, [1])  # Zero length.
+    assert await host.read(0x0D) == [1]
+    await host.write(0x0D, [1])
+    await host.write(0x0A, [2])
+    await host.write(0x40, [0x12])
+    await host.write(0x0C, [1])  # Byte 1 has not been supplied.
+    assert await host.read(0x0D) == [2]
+    await host.write(0x0D, [2])
+    await host.write(0x41, [0x34])
+    await host.write(0x0C, [1])  # Normal request waits for the future engine.
+    assert await host.read(0x03) == [0x05]
+    await host.write(0x40, [0xAA])
+    await host.write(0x0A, [3])
+    assert await host.read(0x0D) == [8]
+    assert await host.read(0x40, 2) == [0x12, 0x34]
+    assert await host.read(0x0A) == [2]
+    await host.write(0x0D, [8])
+    assert await host.read(0x03) == [0x05]
+    await host.write(0x0C, [4])
+    assert await host.read(0x0D) == [0x80]
+    assert await host.read(0x03) == [0x31]
+    assert await host.read(0x40, 2) == [0, 0]
+    await host.write(0x0D, [0x80])
+    assert await host.read(0x03) == [0x21]

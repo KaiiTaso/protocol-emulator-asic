@@ -2,6 +2,7 @@
 # Modified 2026-12-29: describe the unchanged sample for CMOS5L flow validation.
 # Modified 2026-12-29: select the 60 MHz I2C host prototype and competition area.
 # Modified 2026-12-29: use SystemVerilog and matching module/file names.
+# Modified 2026-12-29: add the 64-byte TX/RX mailbox source.
 project:
   title:        "Protocol Emulator ASIC - Host Interface" # Project title
   author:       "KaiiTaso" # Public project author
@@ -23,6 +24,7 @@ project:
     - "tt_um_protocol_emulator.sv"
     - "i2c_register_target.sv"
     - "host_registers.sv"
+    - "host_mailbox.sv"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).

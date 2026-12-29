@@ -2,16 +2,18 @@
  * Copyright (c) 2026 KaiiTaso
  * SPDX-License-Identifier: Apache-2.0
  * Modified 2026-12-29: use SystemVerilog logic, always_ff, and always_comb.
+ * Modified 2026-12-29: expose mailbox status and interface revision 2.
  */
 `default_nettype none
 
-// Host-visible GPIO bring-up registers; no CPU or execution status is emulated.
+// GPIO registers and shared status. CPU execution is not implemented yet.
 module host_registers (
     input logic clk,
     input logic rst_n,
     input logic [7:0] reg_addr,
     input logic [7:0] reg_wdata,
     input logic reg_write,
+    input logic [5:0] mailbox_status,
     output logic [7:0] reg_rdata,
     input logic [6:0] gpio_in,
     input logic [6:0] bidir_in,
@@ -63,9 +65,9 @@ module host_registers (
   always_comb begin
     case (reg_addr)
       8'h00: reg_rdata = 8'h50; // Project-local ID, not an assigned vendor ID.
-      8'h01: reg_rdata = 8'h01; // Register interface revision.
+      8'h01: reg_rdata = 8'h02; // Register interface revision.
       8'h02: reg_rdata = {7'b0, gpio_enable};
-      8'h03: reg_rdata = {6'b0, gpio_enable, 1'b1}; // host ready, GPIO enable
+      8'h03: reg_rdata = {mailbox_status, gpio_enable, 1'b1};
       8'h04: reg_rdata = gpio_output;
       8'h05: reg_rdata = {gpio_sample, 1'b0};
       8'h06: reg_rdata = {bidir_output, 1'b0};

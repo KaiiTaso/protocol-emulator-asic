@@ -4,6 +4,7 @@
  * Modified 2026-12-29: replace the sample adder with the host register interface.
  * Modified 2026-12-29: use SystemVerilog and match the file/module names.
  * Modified 2026-12-29: name the host I2C pin connections explicitly.
+ * Modified 2026-12-29: add 64-byte mailboxes and the register read mux.
  */
 
 `default_nettype none
@@ -43,9 +44,19 @@ module tt_um_protocol_emulator (
   logic [7:0] reg_wdata;
   logic reg_write;
   logic [7:0] reg_rdata;
+  logic [7:0] gpio_rdata;
+  logic [7:0] mailbox_rdata;
+  logic [5:0] mailbox_status;
+  logic mailbox_select;
+  logic engine_start, engine_abort, engine_busy, engine_rx_ready;
+  logic [6:0] engine_tx_length;
+  logic [7:0] engine_tx_data;
   logic [7:0] gpio_out;
   logic [6:0] bidir_out;
   logic [6:0] bidir_oe;
+  assign mailbox_select = (reg_addr >= 8'h0a && reg_addr <= 8'h0f) ||
+                           reg_addr[7:6] == 2'b01 || reg_addr[7:6] == 2'b10;
+  assign reg_rdata = mailbox_select ? mailbox_rdata : gpio_rdata;
 
   i2c_register_target #(.I2C_ADDRESS(7'h42)) u_host (
       .clk(clk),
@@ -65,13 +76,41 @@ module tt_um_protocol_emulator (
       .reg_addr(reg_addr),
       .reg_wdata(reg_wdata),
       .reg_write(reg_write),
-      .reg_rdata(reg_rdata),
+      .mailbox_status(mailbox_status),
+      .reg_rdata(gpio_rdata),
       .gpio_in(ui_in[7:1]),
       .bidir_in(uio_in[7:1]),
       .gpio_out(gpio_out),
       .bidir_out(bidir_out),
       .bidir_oe(bidir_oe)
   );
+
+  host_mailbox u_mailbox (
+      .clk(clk),
+      .rst_n(core_rst_n),
+      .reg_addr(reg_addr),
+      .reg_wdata(reg_wdata),
+      .reg_write(reg_write),
+      .reg_rdata(mailbox_rdata),
+      .mailbox_status(mailbox_status),
+      .engine_start(engine_start),
+      .engine_abort(engine_abort),
+      .busy(engine_busy),
+      .tx_length(engine_tx_length),
+      .engine_tx_address(6'd0),
+      .engine_tx_data(engine_tx_data),
+      .engine_rx_write(1'b0),
+      .engine_rx_address(6'd0),
+      .engine_rx_data(8'd0),
+      .engine_rx_ready(engine_rx_ready),
+      .engine_done(1'b0),
+      .engine_rx_length(7'd0),
+      .engine_error_flags(8'd0)
+  );
+
+  // Future programmable engine interface. Explicit LOOPBACK remains available.
+  wire _unused = &{engine_start, engine_abort, engine_busy, engine_rx_ready,
+                   engine_tx_length, engine_tx_data, 1'b0};
 
   // SDA can only pull Low. SCL is input-only: no clock stretching.
   assign uo_out = outputs_enabled ? gpio_out : 8'h00;

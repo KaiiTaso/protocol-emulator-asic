@@ -9,7 +9,7 @@ FST ?= -fst # Use more efficient FST format
 # cocotb uses "verilog" for both Verilog and SystemVerilog (Icarus: -g2012).
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = tt_um_protocol_emulator.sv i2c_register_target.sv host_registers.sv
+PROJECT_SOURCES = tt_um_protocol_emulator.sv i2c_register_target.sv host_registers.sv host_mailbox.sv
 
 ifneq ($(GATES),yes)
 

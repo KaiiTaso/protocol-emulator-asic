@@ -1,0 +1,10 @@
+# Unit tests for the engine-facing mailbox interface (RTL only).
+SIM ?= icarus
+TOPLEVEL_LANG = verilog
+VERILOG_SOURCES = $(PWD)/../src/host_mailbox.sv $(PWD)/host_mailbox_tb.sv
+TOPLEVEL = host_mailbox_tb
+COCOTB_TEST_MODULES = test_mailbox
+COCOTB_RESULTS_FILE = mailbox-results.xml
+SIM_BUILD = sim_build/mailbox
+FST ?= -fst
+include $(shell cocotb-config --makefiles)/Makefile.sim
